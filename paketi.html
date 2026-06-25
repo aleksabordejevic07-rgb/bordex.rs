@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paketi i cene — Bordex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#080c16; --bg2:#0c1220; --surface:#111a2e; --surface2:#15203a;
+    --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+    --text:#eaeefb; --muted:#9aa6c4; --muted2:#6f7c9c;
+    --a1:#5b8cff; --a2:#9b6bff; --good:#34d399;
+    --r:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);
+    -webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden}
+  h1,h2,h3,.brand{font-family:'Poppins',system-ui,sans-serif}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .grad{background:linear-gradient(110deg,#7da2ff,#b98bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:'Poppins';font-weight:600;font-size:14.5px;
+    padding:13px 22px;border-radius:12px;cursor:pointer;border:none;transition:.16s;white-space:nowrap}
+  .btn svg{width:17px;height:17px;stroke-width:2.2}
+  .btn-grad{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;box-shadow:0 10px 30px rgba(91,140,255,.32)}
+  .btn-grad:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(123,108,255,.42)}
+  .btn-out{background:rgba(255,255,255,.04);color:var(--text);border:1px solid var(--line2)}
+  .btn-out:hover{border-color:var(--a1);background:rgba(91,140,255,.08)}
+  .eyebrow{display:inline-block;font-family:'Poppins';font-weight:600;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;
+    color:#a9b9ff;background:rgba(91,140,255,.1);border:1px solid rgba(91,140,255,.2);padding:6px 14px;border-radius:99px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(8,12,22,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:20px;height:72px}
+  .logo{display:flex;align-items:center;gap:11px}
+  .logo .mk{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--a1),var(--a2));display:flex;align-items:center;justify-content:center;
+    font-family:'Poppins';font-size:19px;font-weight:800;color:#fff;box-shadow:0 6px 18px rgba(123,108,255,.4);flex:none}
+  .logo-tx{display:flex;flex-direction:column;line-height:1.05}
+  .logo-nm{font-family:'Poppins';font-weight:700;font-size:20px;letter-spacing:-.3px}
+  .logo-sub{font-family:'Inter';font-weight:500;font-size:9.5px;letter-spacing:.7px;color:var(--muted2);margin-top:3px;text-transform:uppercase}
+  .menu{display:flex;gap:26px;margin-left:18px}
+  .menu a{font-size:14px;color:var(--muted)}
+  .menu a:hover,.menu a.active{color:var(--text)}
+  .nav .right{margin-left:auto;display:flex;align-items:center;gap:12px}
+
+  /* page hero */
+  .phero{position:relative;padding:58px 0 6px;text-align:center;overflow:hidden}
+  .phero::before{content:"";position:absolute;top:-240px;left:50%;transform:translateX(-50%);width:1000px;height:620px;
+    background:radial-gradient(closest-side,rgba(91,140,255,.22),transparent 70%),radial-gradient(closest-side,rgba(155,107,255,.18),transparent 70%);
+    background-position:30% 40%,75% 30%;background-repeat:no-repeat;filter:blur(12px);z-index:0}
+  .phero .wrap{position:relative;z-index:2}
+  .phero h1{font-size:42px;font-weight:800;letter-spacing:-.8px;margin:14px 0 12px}
+  .phero p{color:var(--muted);font-size:16.5px;max-width:580px;margin:0 auto}
+
+  /* sections */
+  section{padding:56px 0 72px;position:relative}
+
+  /* pricing */
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+  .plan{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px 26px;position:relative;transition:.18s}
+  .plan:hover{transform:translateY(-4px);border-color:var(--line2)}
+  .plan.pop{border:1px solid transparent;background:
+     linear-gradient(var(--surface),var(--surface)) padding-box,
+     linear-gradient(135deg,var(--a1),var(--a2)) border-box;box-shadow:0 30px 70px rgba(91,140,255,.18)}
+  .plan .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--a1),var(--a2));
+    color:#fff;font-family:'Poppins';font-weight:600;font-size:11.5px;letter-spacing:.6px;padding:6px 15px;border-radius:99px;white-space:nowrap}
+  .plan h3{font-size:21px;font-weight:700;margin-bottom:4px}
+  .plan .tg{font-size:13px;color:var(--muted);min-height:38px}
+  .plan .price{margin:18px 0 4px;font-family:'Poppins';font-weight:800;font-size:34px}
+  .plan .price small{font-size:14px;font-weight:600;color:var(--muted)}
+  .plan .eur{font-size:13px;color:var(--muted2)}
+  .plan .mo{margin-top:10px;font-size:13px;color:#a9b9ff;background:rgba(91,140,255,.08);border:1px solid rgba(91,140,255,.16);
+    padding:8px 12px;border-radius:10px}
+  .plan ul{list-style:none;margin:20px 0 24px;display:flex;flex-direction:column;gap:11px}
+  .plan li{display:flex;gap:10px;font-size:13.7px;color:#cfd6ea;line-height:1.45}
+  .plan li svg{width:17px;height:17px;color:#7da2ff;flex:none;margin-top:2px;stroke-width:2.4}
+  .plan li.head{color:#fff;font-weight:600}
+  .plan .btn{width:100%}
+
+  /* reassurance */
+  .assure{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+  .assure .a{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:flex;gap:13px;align-items:flex-start}
+  .assure .a .ic{width:40px;height:40px;border-radius:11px;background:rgba(91,140,255,.12);border:1px solid rgba(91,140,255,.22);
+    display:flex;align-items:center;justify-content:center;flex:none}
+  .assure .a .ic svg{width:19px;height:19px;color:#9db4ff;stroke-width:2}
+  .assure .a h4{font-size:14.5px;font-weight:600;margin-bottom:3px}
+  .assure .a p{font-size:13px;color:var(--muted)}
+
+  /* FAQ */
+  .faq{max-width:760px;margin:0 auto}
+  .faq .q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+  .faq .q h4{font-size:15.5px;font-weight:600;margin-bottom:6px}
+  .faq .q p{font-size:13.8px;color:var(--muted)}
+
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 40px}
+  .sec-head h2{font-size:30px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px}
+  .sec-head p{color:var(--muted);font-size:15.5px}
+
+  /* CTA band */
+  .cta-band{position:relative;border:1px solid var(--line2);border-radius:24px;padding:54px 40px;text-align:center;overflow:hidden;
+    background:linear-gradient(135deg,rgba(91,140,255,.16),rgba(155,107,255,.16))}
+  .cta-band::after{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 50% -40%,rgba(123,140,255,.3),transparent)}
+  .cta-band h2{font-size:32px;font-weight:700;letter-spacing:-.4px;margin-bottom:12px;position:relative}
+  .cta-band p{color:var(--muted);font-size:16px;margin-bottom:26px;position:relative}
+  .cta-band .btn{position:relative}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:46px 0 30px;margin-top:20px}
+  .fgrid{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:flex-start}
+  footer .logo{margin-bottom:12px}
+  footer .ftag{color:var(--muted);font-size:14px;max-width:280px}
+  footer .fcol h4{font-size:13px;color:var(--muted2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px;font-weight:600}
+  footer .fcol a{display:block;color:var(--muted);font-size:14px;margin-bottom:9px}
+  footer .fcol a:hover{color:var(--text)}
+  .fbot{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--muted2);font-size:13px}
+
+  @media(max-width:900px){
+    .menu{display:none}
+    .pricing,.assure{grid-template-columns:1fr}
+  }
+  @media(max-width:520px){ .phero h1{font-size:32px} section{padding:44px 0 54px} }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html">
+      <span class="mk">B</span>
+      <span class="logo-tx"><span class="logo-nm">Bordex</span><span class="logo-sub">Sajtovi za lokalne firme</span></span>
+    </a>
+    <nav class="menu">
+      <a href="index.html#zasto">Zašto Bordex</a>
+      <a href="index.html#kako">Kako radi</a>
+      <a href="paketi.html" class="active">Paketi</a>
+      <a href="radovi.html">Radovi</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+    <div class="right">
+      <a class="btn btn-grad" href="index.html#kontakt">Besplatan demo</a>
+    </div>
+  </div>
+</header>
+
+<!-- PAGE HERO -->
+<div class="phero">
+  <div class="wrap">
+    <span class="eyebrow">Paketi i cene</span>
+    <h1>Izaberite paket, <span class="grad">ostalo je na nama</span>.</h1>
+    <p>Jednokratna izrada + mesečni hosting i održavanje. Bez skrivenih troškova — i uvek dobijete besplatan demo pre nego što platite.</p>
+  </div>
+</div>
+
+<!-- PRICING -->
+<section>
+  <div class="wrap">
+    <div class="pricing">
+      <!-- START -->
+      <div class="plan">
+        <h3>Start</h3>
+        <div class="tg">Da vas mušterije konačno nađu na Google-u.</div>
+        <div class="price">24.000 <small>RSD</small></div>
+        <div class="eur">jednokratno · ~205€</div>
+        <div class="mo">+ 1.800 RSD mesečno — hosting i održavanje</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>Jednostrani sajt — sve na jednom mestu</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>Dugme za poziv i WhatsApp</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>Google mapa sa vašom lokacijom</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>Prilagođen telefonu i tabletu</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>Osnovni SEO da vas Google prikaže</li>
+        </ul>
+        <a class="btn btn-out" href="index.html#kontakt">Izaberi Start</a>
+      </div>
+      <!-- STANDARD -->
+      <div class="plan pop">
+        <span class="badge">NAJPOPULARNIJI</span>
+        <h3>Standard</h3>
+        <div class="tg">Kompletan sajt koji pretvara posetioce u pozive.</div>
+        <div class="price">60.000 <small>RSD</small></div>
+        <div class="eur">jednokratno · ~510€</div>
+        <div class="mo">+ 3.600 RSD mesečno — hosting i održavanje</div>
+        <ul>
+          <li class="head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>Sve iz Start paketa</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>4–5 stranica (Početna, Usluge, Galerija, O nama, Kontakt)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>Galerija vaših radova</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>Kontakt forma za upite</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>Google recenzije prikazane na sajtu</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>Postavljanje Google profila firme</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>Bolji SEO za lokalne pretrage</li>
+        </ul>
+        <a class="btn btn-grad" href="index.html#kontakt">Izaberi Standard</a>
+      </div>
+      <!-- PRO -->
+      <div class="plan">
+        <h3>Pro</h3>
+        <div class="tg">Za firme koje žele rezervacije i goste iz inostranstva.</div>
+        <div class="price">120.000 <small>RSD</small></div>
+        <div class="eur">jednokratno · ~1.025€</div>
+        <div class="mo">+ 6.000 RSD mesečno — hosting i održavanje</div>
+        <ul>
+          <li class="head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>Sve iz Standard paketa</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>Sistem za upite i rezervacije</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>Višejezični sajt (srpski + engleski/nemački)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>Sekcija sa novostima ili blog</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>Mesečno ažuriranje sadržaja</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>Napredni SEO</li>
+        </ul>
+        <a class="btn btn-out" href="index.html#kontakt">Izaberi Pro</a>
+      </div>
+    </div>
+
+    <!-- REASSURANCE -->
+    <div class="assure">
+      <div class="a"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><h4>Besplatan demo</h4><p>Vidite gotov sajt pre nego što platite ijedan dinar.</p></div></div>
+      <div class="a"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><h4>Bez skrivenih troškova</h4><p>Cena koju vidite je konačna. Bez naknadnih iznenađenja.</p></div></div>
+      <div class="a"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12a9 9 0 1 1-6.2-8.6"/><path d="M21 4v5h-5"/></svg></div><div><h4>Mesečna naknada</h4><p>Pokriva hosting, domen i održavanje — vaš sajt uvek radi.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Česta pitanja</h2>
+      <p>Ono što firme najčešće pitaju pre nego što krenu.</p>
+    </div>
+    <div class="faq">
+      <div class="q"><h4>Šta tačno znači „besplatan demo"?</h4><p>Napravimo izgled vašeg sajta i pokažemo vam ga uživo. Ako vam se dopadne — nastavljamo. Ako ne — ne plaćate ništa.</p></div>
+      <div class="q"><h4>Da li je mesečna naknada obavezna?</h4><p>Da. Ona pokriva hosting, domen i održavanje kako bi vaš sajt bio brz, bezbedan i uvek dostupan.</p></div>
+      <div class="q"><h4>Koliko traje izrada?</h4><p>Start obično za nekoliko dana, Standard i Pro od jedne do dve nedelje — u zavisnosti od materijala koji nam pošaljete.</p></div>
+      <div class="q"><h4>Mogu li kasnije da pređem na veći paket?</h4><p>Naravno. Sajt nadograđujemo kad vaša firma poraste — platite samo razliku.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section>
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>Niste sigurni koji paket?</h2>
+      <p>Recite nam par reči o vašoj firmi — predložićemo paket i napraviti besplatan demo.</p>
+      <a class="btn btn-grad" href="index.html#kontakt">Zatraži besplatan demo
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="logo"><span class="mk">B</span><span class="logo-tx"><span class="logo-nm">Bordex</span><span class="logo-sub">Sajtovi za lokalne firme</span></span></div>
+        <div class="ftag">Izrađujemo moderne sajtove za lokalne firme. Besplatan demo pre plaćanja.</div>
+      </div>
+      <div class="fcol"><h4>Sajt</h4>
+        <a href="index.html#zasto">Zašto Bordex</a><a href="index.html#kako">Kako radi</a><a href="paketi.html">Paketi</a><a href="radovi.html">Radovi</a></div>
+      <div class="fcol"><h4>Paketi</h4>
+        <a href="paketi.html">Start — 24.000 RSD</a><a href="paketi.html">Standard — 60.000 RSD</a><a href="paketi.html">Pro — 120.000 RSD</a></div>
+      <div class="fcol"><h4>Kontakt</h4>
+        <a href="index.html#kontakt">Besplatan demo</a><a href="mailto:kontakt@bordex.rs">kontakt@bordex.rs</a><a href="index.html#kontakt">Instagram</a></div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 Bordex. Sva prava zadržana.</span>
+      <span>Sajtovi za lokalne firme · Srbija</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
